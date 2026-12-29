@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>OCR: як розпізнати текст із зображення</title>
+<!-- One-page handout. To print: open in Chrome, A4, 100%. PDF copy: user-guide.pdf -->
+<style>
+  @page { size: A4; margin: 11mm 15mm 10mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 179mm; font: 10.2pt/1.35 "PT Sans", "Noto Sans", Arial, sans-serif; color: #111; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h1 { font-size: 21pt; line-height: 1.15; margin: 0 0 1mm; }
+  h2 { font-size: 12.5pt; margin: 4mm 0 1.5mm; padding-bottom: .8mm; border-bottom: 1.5pt solid #00806C; break-after: avoid; }
+  p { margin: 0 0 1.5mm; }
+  .address { display: flex; align-items: flex-end; gap: 3mm; margin: 4mm 0 0; padding: 4mm; border: 1.2pt solid #111; border-radius: 2mm; font-size: 12pt; }
+  .address i { flex: 1; border-bottom: 1pt solid #111; }
+  ol, ul { margin: 0; padding-left: 6mm; }
+  li { margin-bottom: 1.3mm; }
+  ol > li::marker { font-weight: 700; color: #00806C; }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 1.1mm 2mm 1.1mm 0; vertical-align: top; border-bottom: .5pt solid #bbb; }
+  td:first-child { width: 47mm; }
+  .mid { text-decoration: underline dotted #B45309 2px; text-underline-offset: 3px; }
+  .low { background: #f8d3d3; box-shadow: inset 0 -2px #DC2626; padding: 0 1mm; }
+  .crit { color: #1D4ED8; font-weight: 700; }
+  .warn { margin-top: 4.5mm; padding: 2.5mm 4mm; border-left: 3pt solid #DC2626; background: #f3f3f3; }
+  .warn p { margin: 0; }
+</style>
+</head>
+<body>
+<h1>Як розпізнати текст із зображення</h1>
+<p>Сервіс OCR перетворює фото, скан або знімок екрана на текст, який можна виправити й скопіювати. Читає друкований текст українською та англійською.</p>
+
+<div class="address"><b>Адреса в браузері:</b> http://192.168.17.51:8000</div>
+
+<h2>Порядок роботи</h2>
+<ol>
+  <li><b>Додайте зображення.</b> Перетягніть файл на сторінку, натисніть на поле й оберіть файл або вставте знімок екрана (<b>Ctrl+V</b>). На телефоні можна одразу сфотографувати документ.</li>
+  <li><b>За потреби обріжте.</b> Кнопка <b>«Обрізати й повернути»</b>: потягніть за кути рамки, щоб залишити тільки потрібний текст, і натисніть <b>«Готово»</b>.</li>
+  <li><b>Перевірте налаштування.</b> Зазвичай їх можна не змінювати (див. таблицю нижче).</li>
+  <li><b>Натисніть «Розпізнати»</b> і зачекайте. Зазвичай це триває кілька секунд.</li>
+  <li><b>Звірте текст з оригіналом</b> і виправте помилки прямо в результаті.</li>
+  <li><b>Заберіть текст:</b> <b>«Скопіювати»</b>, щоб вставити його в іншу програму, або <b>«Завантажити»</b>, щоб зберегти файл&nbsp;.txt.</li>
+</ol>
+
+<h2>Налаштування</h2>
+<table>
+  <tr><td><b>Текст</b></td><td>Ціла сторінка звичайного тексту.</td></tr>
+  <tr><td><b>Таблиця</b></td><td>Текст читається рядок за рядком. Результат буде текстом, а не таблицею Excel.</td></tr>
+  <tr><td><b>Фрагмент</b></td><td>Частина сторінки. Вмикається сам, якщо обрізати зображення в режимі «Текст».</td></tr>
+  <tr><td><b>Текст з перевіркою слів</b></td><td>Позначає слова, які варто перевірити. Радимо залишити ввімкненим.</td></tr>
+  <tr><td><b>Точні</b> моделі</td><td>Працюють повільніше, але зазвичай точніше. Спробуйте, якщо зі «Швидкими» багато помилок.</td></tr>
+</table>
+
+<h2>Що означають позначки в тексті</h2>
+<table>
+  <tr><td><span class="mid">крапки під словом</span></td><td>Сумнівне слово: перевірте.</td></tr>
+  <tr><td><span class="low">червоне тло</span></td><td>Ймовірна помилка: перевірте обов’язково.</td></tr>
+  <tr><td><span class="crit">12.05.2024, 5 мг, H66.1</span></td><td>Числа, дати, дози, коди МКХ-10: завжди звіряйте з оригіналом.</td></tr>
+</table>
+<p style="margin-top:1.5mm">Натисніть на слово, і рамка покаже його місце на зображенні. Кнопка <b>«Наступне слово»</b> переходить до наступного сумнівного слова.</p>
+
+<h2>Якщо щось не так</h2>
+<ul>
+  <li><b>Багато помилок.</b> Сфотографуйте ще раз: рівно, зблизька, при доброму світлі, без тіней і розмиття. Обріжте все зайве.</li>
+  <li><b>Файл не приймається.</b> Підходять PNG, JPG і WEBP до 20 МБ і до 20 мегапікселів. Для PDF або Word зробіть знімок екрана (у Windows: <b>Win+Shift+S</b>) і вставте його.</li>
+  <li><b>Сторінка не відкривається.</b> Перевірте, що пристрій у тій самій мережі, що й сервіс, і що адреса починається з http://, а не https://.</li>
+</ul>
+
+<div class="warn"><p><b>Важливо.</b> Навіть непозначені слова можуть містити помилки, а рукописний текст сервіс надійно не читає. Сервіс не зберігає ні зображень, ні результатів: заберіть текст, перш ніж закрити сторінку або відкрити інше зображення.</p></div>
+</body>
+</html>
