@@ -5,51 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OCR</title>
 <link rel="stylesheet" href="/static/vendor/cropper.min.css">
+<link rel="stylesheet" href="/static/theme.css">
 <style>
-  /* Scanner bed: the image lies on grey glass, the text comes out on paper. */
-  :root {
-    color-scheme: light dark;
-    --bed: #E6EBEE;      /* page */
-    --glass: #CDD6DC;    /* behind the image */
-    --paper: #FFFFFF;    /* settings and result */
-    --ink: #18202B;
-    --graphite: #5A6472;
-    --line: #CBD3D9;
-    --lamp: #00806C;     /* primary action and scan line */
-    --lamp-hover: #006B5A;
-    --on-lamp: #FFFFFF;
-    --err: #B42318;
-    --doubt: #B45309;                      /* dotted underline: doubtful word */
-    --wrong-bg: rgba(220, 38, 38, .14);    /* fill: likely error */
-    --wrong-line: #DC2626;
-    --crit: #1D4ED8;                       /* numbers, dates, codes: always check */
-    --reading: "PT Serif", "Noto Serif", Georgia, serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bed: #12171C;
-      --glass: #0B0F13;
-      --paper: #1B2229;
-      --ink: #E8EDF1;
-      --graphite: #93A0AC;
-      --line: #2E3842;
-      --lamp: #2BB59C;
-      --lamp-hover: #4CC9B2;
-      --on-lamp: #06201B;
-      --err: #F97066;
-      --doubt: #F5B54A;
-      --wrong-bg: rgba(249, 112, 102, .22);
-      --wrong-line: #F97066;
-      --crit: #8AB4F8;
-    }
-  }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bed);
-    color: var(--ink);
-    font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  }
   :focus-visible { outline: 2px solid var(--lamp); outline-offset: 2px; }
   .hidden { display: none !important; }
   /* Touch screens can't drag files or use a mouse wheel. */
@@ -66,6 +24,7 @@
   }
   header h1 { font-size: 20px; margin: 0; letter-spacing: -.01em; }
   header p { margin: 0; color: var(--graphite); font-size: 14px; }
+  header a { margin-left: auto; color: var(--lamp); font-size: 14px; }
 
   .app {
     max-width: 1280px;
@@ -188,11 +147,6 @@
   .hint { color: var(--graphite); font-size: 13px; }
 
   /* Right: settings and result, on paper */
-  .sheet {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-  }
   .settings { margin: 0; padding: 18px 18px 0; border: 0; min-width: 0; }
   .group { margin: 0 0 16px; padding: 0; border: 0; min-width: 0; }
   .group legend { padding: 0; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--graphite); }
@@ -324,16 +278,6 @@
   /* Tesseract word confidence: sure words stay unmarked. */
   .transcript.words { white-space: pre-wrap; }
   .transcript.words:focus-visible { outline: 1px dashed var(--line); outline-offset: 6px; }
-  /* The two kinds differ in shape, not just color. */
-  .conf-mid {
-    text-decoration: underline dotted var(--doubt);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
-  }
-  .conf-low { background: var(--wrong-bg); box-shadow: inset 0 -2px var(--wrong-line); border-radius: 3px; }
-  /* Numbers, dates, ICD-10 codes, dosages: marked whatever the confidence,
-     by weight as well as color, so it combines with the two marks above. */
-  .crit { color: var(--crit); font-weight: 600; }
   .transcript .current { outline: 2px solid var(--lamp); outline-offset: 2px; border-radius: 3px; }
 </style>
 </head>
@@ -341,6 +285,8 @@
 <header>
   <h1>OCR</h1>
   <p>Текст із фото, сканів і знімків екрана</p>
+  <!-- New tab: leaving the page would lose the result. -->
+  <a href="/static/user-guide.html" target="_blank" rel="noopener">Інструкція</a>
 </header>
 
 <main class="app">

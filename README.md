@@ -33,6 +33,10 @@ and use **Наступне слово** to jump between marked words. While chec
 image area shows the page as Tesseract read it (upright, levelled, grayscale),
 so word boxes line up with it exactly.
 
+The **Інструкція** link opens the user guide (`static/user-guide.html`);
+`docs/user-guide.pdf` is its one-page A4 copy for printing. The service
+address shows only in print, so update both if the address changes.
+
 The API uses the same upload flow:
 
 ```bash

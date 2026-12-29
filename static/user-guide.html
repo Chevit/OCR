@@ -2,31 +2,58 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OCR: як розпізнати текст із зображення</title>
-<!-- One-page handout. To print: open in Chrome, A4, 100%. PDF copy: user-guide.pdf -->
+<!-- Linked from index.html and printed as a one-page handout (Chrome, A4, 100%).
+     After a change, save the PDF copy again: docs/user-guide.pdf -->
+<link rel="stylesheet" href="theme.css">
 <style>
-  @page { size: A4; margin: 11mm 15mm 10mm; }
+  /* Colors, font and word marks come from theme.css; print has its own sizes. */
   * { box-sizing: border-box; }
-  body { margin: 0 auto; max-width: 179mm; font: 10.2pt/1.35 "PT Sans", "Noto Sans", Arial, sans-serif; color: #111; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  h1 { font-size: 21pt; line-height: 1.15; margin: 0 0 1mm; }
-  h2 { font-size: 12.5pt; margin: 4mm 0 1.5mm; padding-bottom: .8mm; border-bottom: 1.5pt solid #00806C; break-after: avoid; }
-  p { margin: 0 0 1.5mm; }
-  .address { display: flex; align-items: flex-end; gap: 3mm; margin: 4mm 0 0; padding: 4mm; border: 1.2pt solid #111; border-radius: 2mm; font-size: 12pt; }
-  .address i { flex: 1; border-bottom: 1pt solid #111; }
-  ol, ul { margin: 0; padding-left: 6mm; }
-  li { margin-bottom: 1.3mm; }
-  ol > li::marker { font-weight: 700; color: #00806C; }
+  h1, h2, p { margin: 0; }
+  h2 { border-bottom: 2px solid var(--lamp); break-after: avoid; }
+  ol, ul { margin: 0; }
+  ol > li::marker { font-weight: 700; color: var(--lamp); }
   table { width: 100%; border-collapse: collapse; }
-  td { padding: 1.1mm 2mm 1.1mm 0; vertical-align: top; border-bottom: .5pt solid #bbb; }
-  td:first-child { width: 47mm; }
-  .mid { text-decoration: underline dotted #B45309 2px; text-underline-offset: 3px; }
-  .low { background: #f8d3d3; box-shadow: inset 0 -2px #DC2626; padding: 0 1mm; }
-  .crit { color: #1D4ED8; font-weight: 700; }
-  .warn { margin-top: 4.5mm; padding: 2.5mm 4mm; border-left: 3pt solid #DC2626; background: #f3f3f3; }
-  .warn p { margin: 0; }
+  td { vertical-align: top; border-bottom: 1px solid var(--line); }
+  .warn { border-left: 4px solid var(--wrong-line); background: var(--bed); }
+
+  @media screen {
+    main { max-width: 800px; margin: 20px auto; padding: 22px 26px 26px; }
+    h1 { font-size: 20px; letter-spacing: -.01em; margin-bottom: 6px; }
+    h2 { font-size: 16px; margin: 22px 0 10px; padding-bottom: 4px; }
+    ol, ul { padding-left: 24px; }
+    li { margin-bottom: 6px; }
+    td { padding: 7px 12px 7px 0; }
+    td:first-child { width: 200px; }
+    .after-table { margin-top: 8px; }
+    .warn { margin-top: 20px; padding: 10px 14px; border-radius: 0 8px 8px 0; }
+    .address { display: none; }  /* only for paper: here the page is already open */
+  }
+  @media screen and (max-width: 600px) {
+    main { margin: 12px; padding: 16px 18px 18px; }
+    td { display: block; }
+    td:first-child { width: auto; padding-bottom: 0; border-bottom: 0; }
+  }
+
+  @page { size: A4; margin: 11mm 15mm 10mm; }
+  @media print {
+    body { background: none; font: 10.2pt/1.35 "PT Sans", "Noto Sans", Arial, sans-serif; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .sheet { max-width: 179mm; border: 0; border-radius: 0; }
+    h1 { font-size: 21pt; line-height: 1.15; margin-bottom: 1mm; }
+    h2 { font-size: 12.5pt; margin: 4mm 0 1.5mm; padding-bottom: .8mm; }
+    ol, ul { padding-left: 6mm; }
+    li { margin-bottom: 1.3mm; }
+    td { padding: 1.1mm 2mm 1.1mm 0; }
+    td:first-child { width: 47mm; }
+    .after-table { margin-top: 1.5mm; }
+    .warn { margin-top: 4.5mm; padding: 2.5mm 4mm; }
+    .address { display: flex; gap: 3mm; margin-top: 4mm; padding: 4mm; border: 1.2pt solid var(--ink); border-radius: 2mm; font-size: 12pt; }
+  }
 </style>
 </head>
 <body>
+<main class="sheet">
 <h1>Як розпізнати текст із зображення</h1>
 <p>Сервіс OCR перетворює фото, скан або знімок екрана на текст, який можна виправити й скопіювати. Читає друкований текст українською та англійською.</p>
 
@@ -53,11 +80,11 @@
 
 <h2>Що означають позначки в тексті</h2>
 <table>
-  <tr><td><span class="mid">крапки під словом</span></td><td>Сумнівне слово: перевірте.</td></tr>
-  <tr><td><span class="low">червоне тло</span></td><td>Ймовірна помилка: перевірте обов’язково.</td></tr>
+  <tr><td><span class="conf-mid">крапки під словом</span></td><td>Сумнівне слово: перевірте.</td></tr>
+  <tr><td><span class="conf-low">червоне тло</span></td><td>Ймовірна помилка: перевірте обов’язково.</td></tr>
   <tr><td><span class="crit">12.05.2024, 5 мг, H66.1</span></td><td>Числа, дати, дози, коди МКХ-10: завжди звіряйте з оригіналом.</td></tr>
 </table>
-<p style="margin-top:1.5mm">Натисніть на слово, і рамка покаже його місце на зображенні. Кнопка <b>«Наступне слово»</b> переходить до наступного сумнівного слова.</p>
+<p class="after-table">Натисніть на слово, і рамка покаже його місце на зображенні. Кнопка <b>«Наступне слово»</b> переходить до наступного сумнівного слова.</p>
 
 <h2>Якщо щось не так</h2>
 <ul>
@@ -67,5 +94,6 @@
 </ul>
 
 <div class="warn"><p><b>Важливо.</b> Навіть непозначені слова можуть містити помилки, а рукописний текст сервіс надійно не читає. Сервіс не зберігає ні зображень, ні результатів: заберіть текст, перш ніж закрити сторінку або відкрити інше зображення.</p></div>
+</main>
 </body>
 </html>
