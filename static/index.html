@@ -159,10 +159,14 @@
     background: var(--bed);
     border-radius: 10px;
   }
-  .seg label { flex: 1 1 auto; position: relative; }
+  .seg label { flex: 1 1 auto; position: relative; display: flex; }
   .seg input { position: absolute; inset: 0; opacity: 0; margin: 0; }
+  /* Fills the row's height, also next to an option with a second line. */
   .seg span {
-    display: block;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     padding: 7px 10px;
     border-radius: 7px;
     text-align: center;
@@ -170,7 +174,7 @@
     cursor: pointer;
     color: var(--graphite);
   }
-  .seg small { display: block; font-size: 12px; }
+  .seg small { font-size: 12px; }
   .seg input:checked + span {
     background: color-mix(in srgb, var(--lamp) 16%, var(--paper));
     color: var(--ink);
